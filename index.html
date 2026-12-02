@@ -137,10 +137,11 @@
 #daily-app nav button{white-space:nowrap}#daily-app .sidebar{scrollbar-width:thin}@media(min-width:761px) and (max-width:1100px){#daily-app nav button{font-size:12px;gap:8px;padding-left:12px;padding-right:12px}}
 #vault-access-note:empty{display:none}#vault-access-note{color:var(--ink,#244d40)}#vault-new-label:not([hidden]){display:flex;align-items:center;gap:8px;margin-top:12px}#vault-new-confirm{width:auto;margin:0}#vault-recovery-backup{margin-top:12px}#vault-open-backup{font-size:inherit}
 #mobile-backup-button{display:none}@media(max-width:760px){#mobile-backup-button{display:inline-block}}
-</style></head>
-<body><div id="vault-screen"><section class="vault-card"><span class="brand-icon">日</span><div class="eyebrow">MY PERSONAL SPACE · INDEPENDENT EDITION</div><h1 id="vault-heading">我的私人空间</h1><p>口令只用于本地加密，不使用 ChatGPT 登录，不上传账本或笔记。</p><p id="vault-access-note" role="status"></p><form id="vault-form"><label>保险箱口令<input type="password" id="vault-password" minlength="1" maxlength="256" autocomplete="current-password" required></label><label id="vault-repeat-label">再次输入口令<input type="password" id="vault-repeat" maxlength="256" autocomplete="new-password"></label><label id="vault-new-label" hidden><input type="checkbox" id="vault-new-confirm"> 我确认在当前浏览器创建新的保险箱</label><div id="vault-error" role="alert"></div><button class="primary full" id="vault-submit">进入空间</button></form><button class="text-button" id="vault-recovery-backup" hidden>导出找到的加密副本</button><div class="vault-details">首次使用请设置口令，可以只输入一个字符。口令无法找回；忘记口令只能使用你仍能解密的备份恢复。如果浏览器保留了免输凭据，正确输入口令后 10 天内可直接进入。到期后重新输入一次。点「锁定空间」可以提前结束免输。<br>离线文件请固定保存位置；更换域名、文件路径或浏览器后，需要导入备份。<br>若已有备份，请先设置本设备口令，再进入「数据与备份」导入。</div></section></div><div id="daily-app" hidden>
+#vault-screen{grid-template-columns:minmax(0,1fr)}.vault-card{width:min(100%,450px)}#vault-install-help{margin-top:16px;font-size:12px;line-height:1.7}#vault-install-help summary{cursor:pointer;color:var(--green);font-weight:600}#vault-install-help p{margin:8px 0 0}
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./daily-space-icon.png"></head>
+<body><div id="vault-screen"><section class="vault-card"><span class="brand-icon">日</span><div class="eyebrow">MY PERSONAL SPACE · INDEPENDENT EDITION</div><h1 id="vault-heading">我的私人空间</h1><p>口令只用于本地加密，不使用 ChatGPT 登录，不上传账本或笔记。</p><p id="vault-access-note" role="status"></p><form id="vault-form"><label>保险箱口令<input type="password" id="vault-password" minlength="1" maxlength="256" autocomplete="current-password" required></label><label id="vault-repeat-label">再次输入口令<input type="password" id="vault-repeat" maxlength="256" autocomplete="new-password"></label><label id="vault-new-label" hidden><input type="checkbox" id="vault-new-confirm"> 我确认在当前浏览器创建新的保险箱</label><div id="vault-error" role="alert"></div><button class="primary full" id="vault-submit">进入空间</button></form><button class="text-button" id="vault-recovery-backup" hidden>导出找到的加密副本</button><details id="vault-install-help" hidden><summary>iPhone 关闭网页后会重置？</summary><p>在 Safari 普通标签页打开本站。点「共享」→「添加到主屏幕」，开启「作为网页 App 打开」。以后请固定从主屏幕图标进入。Safari 标签页与网页 App 分开保存数据；已有记录时，切换前请先导出加密备份。</p></details><div class="vault-details">首次使用请设置口令，可以只输入一个字符。口令无法找回；忘记口令只能使用你仍能解密的备份恢复。如果浏览器保留了免输凭据，正确输入口令后 10 天内可直接进入。到期后重新输入一次。点「锁定空间」可以提前结束免输。<br>离线文件请固定保存位置；更换域名、文件路径或浏览器后，需要导入备份。<br>若已有备份，请先设置本设备口令，再进入「数据与备份」导入。</div></section></div><div id="daily-app" hidden>
 <aside class="sidebar"><a class="brand" href="#"><span class="brand-icon">日</span><div>日常<span>MY PERSONAL SPACE</span></div></a><div class="nav-label">我的空间</div><nav><button data-view="ledger" class="active"><span>▦</span>生活账本</button><button data-view="notes"><span>▤</span>记事本 <small id="note-count">0</small></button><button data-view="reminders"><span>◉</span>提醒事项</button><button data-view="photos"><span>▧</span>照片墙</button></nav><div class="side-bottom"><div class="plant">✳</div><h3>把日子，慢慢记下来。</h3><p>每一笔花销，每一个想法，<br>都是生活的小小切片。</p><button id="backup-button">↗ 数据与备份</button><span class="local-badge">● 数据在本浏览器中加密保存</span></div></aside>
-<main><header><span id="today-label"></span><span class="private-label">◉ 本地加密空间</span></header><div class="vault-strip"><span id="vault-status"></span><span id="vault-remember-status" hidden></span><button id="change-password">更换口令</button><button id="mobile-backup-button">数据与备份</button><button id="lock-vault">锁定空间 ↗</button></div><div class="vault-warning" id="conflict-warning" hidden>其他标签页已修改数据。请备份当前内容后刷新，再解锁继续编辑。</div><div class="vault-warning" id="vault-data-notice" hidden><span></span> <button class="text-button" id="vault-open-backup">数据与备份</button></div><div class="vault-warning" id="legacy-warning" hidden>检测到同域名旧版明文数据，已复制到加密保险箱。旧明文副本未删除；导出并核对备份后，可在浏览器开发者工具中仅移除 daily-space-v1，勿清除整个网站数据。</div>
+<main><header><span id="today-label"></span><span class="private-label">◉ 本地加密空间</span></header><div class="vault-strip"><span id="vault-status"></span><span id="vault-remember-status" hidden></span><span id="vault-durability" hidden></span><button id="change-password">更换口令</button><button id="mobile-backup-button">数据与备份</button><button id="lock-vault">锁定空间 ↗</button></div><div class="vault-warning" id="conflict-warning" hidden>其他标签页已修改数据。请备份当前内容后刷新，再解锁继续编辑。</div><div class="vault-warning" id="vault-data-notice" hidden><span></span> <button class="text-button" id="vault-open-backup">数据与备份</button></div><div class="vault-warning" id="legacy-warning" hidden>检测到同域名旧版明文数据，已复制到加密保险箱。旧明文副本未删除；导出并核对备份后，可在浏览器开发者工具中仅移除 daily-space-v1，勿清除整个网站数据。</div>
 <section id="ledger-view"><div class="page-heading"><div><div class="eyebrow">A LITTLE MORE MINDFUL, EVERY DAY</div><h1>生活账本<span>把花销记清，把生活过好。</span></h1></div><div class="ledger-actions"><button class="soft" id="add-expense">＋ 记支出</button><button class="primary" id="add-income">＋ 记收入</button></div></div>
 <div class="stats ledger-balance"><article class="stat"><div>累计总收入</div><strong id="all-income">¥ 0.00</strong></article><article class="stat"><div>累计总支出</div><strong id="all-expense">¥ 0.00</strong></article><article class="stat featured"><div>累计结余</div><strong id="all-net">¥ 0.00</strong><p>累计收入 − 累计支出</p></article></div><div class="stats ledger-spending"><article class="stat"><div>今日支出 <span>↗</span></div><strong id="today-total">¥ 0.00</strong><p id="today-count">今天还没有记录，开始记下第一笔吧</p></article><article class="stat"><div>本月支出 <span>▦</span></div><strong id="month-total">¥ 0.00</strong><p id="month-count">本月共 0 笔支出</p></article><article class="stat"><div>本月日均 <span>☀</span></div><strong id="average-total">¥ 0.00</strong><p>按本月已过天数计算</p></article></div>
 <div class="section-heading"><div><h2>月度收支</h2></div><div class="month-picker"><button id="previous-month" aria-label="上个月">‹</button><input id="selected-month" type="month" aria-label="选择统计月份"><button id="next-month" aria-label="下个月">›</button></div></div>
@@ -187,7 +188,7 @@
   </form>
 </dialog>
 <dialog id="note-image-dialog"><div class="dialog-heading"><h2>笔记图片</h2><button type="button" class="close" data-close="note-image-dialog" aria-label="关闭图片">×</button></div><img id="note-image-full" alt=""></dialog><dialog id="expense-dialog"><form id="expense-form"><div class="dialog-heading"><div><div class="eyebrow">LITTLE THINGS COUNT</div><h2 id="expense-title">记一笔支出</h2></div><button type="button" class="close" data-close="expense-dialog" aria-label="关闭">×</button></div><label>类型<select id="transaction-kind"><option value="expense">支出</option><option value="income">收入</option></select></label><label>金额（元）<input id="expense-amount" type="number" min="0.01" max="99999999.99" step="0.01" placeholder="0.00" required></label><div class="form-grid"><label>日期<input id="expense-date" type="date" required></label><label>分类<select id="expense-category" required></select></label></div><label>备注<input id="expense-description" maxlength="200" placeholder="例如：工资、午饭（选填）"></label><p class="form-help">保存后，日/月统计会自动更新。</p><button class="primary full" id="transaction-save" type="submit">保存支出</button></form></dialog>
-<dialog id="backup-dialog"><div class="dialog-heading"><h2>数据与备份</h2><button class="close" data-close="backup-dialog" aria-label="关闭">×</button></div><p>账本和笔记保存在当前设备的当前浏览器，暂不跨设备同步。清除浏览器数据可能丢失记录，请定期导出备份。</p><div class="backup-actions"><button id="export-encrypted" class="primary">导出加密完整备份（推荐）</button><button id="export-json" class="primary">导出完整备份（JSON）</button><button id="export-csv" class="soft">导出账单（CSV）</button><label class="import-label">导入 JSON / 加密 JSON / CSV<input type="file" id="import-json" accept="application/json,.json,text/csv,.csv"></label></div><p class="form-help">导入会合并记录；相同 ID 的记录以备份为准。支持旧版 JSON、新版加密 JSON 和本网站账单 CSV。CSV 只恢复账单，每次导入会新增，请勿重复导入。明文备份请妥善保管。</p><div class="backup-actions"><button class="soft" id="audit-data">核对当前数据</button><button class="soft" id="export-audit">导出数据核对报告</button></div><pre id="migration-report"></pre></dialog>
+<dialog id="backup-dialog"><div class="dialog-heading"><h2>数据与备份</h2><button class="close" data-close="backup-dialog" aria-label="关闭">×</button></div><p>账本和笔记保存在当前设备的当前浏览器，暂不跨设备同步。清除浏览器数据可能丢失记录，请定期导出备份。</p><p id="vault-durability-tip" hidden></p><div class="backup-actions"><button id="export-encrypted" class="primary">导出加密完整备份（推荐）</button><button id="export-json" class="primary">导出完整备份（JSON）</button><button id="export-csv" class="soft">导出账单（CSV）</button><label class="import-label">导入 JSON / 加密 JSON / CSV<input type="file" id="import-json" accept="application/json,.json,text/csv,.csv"></label></div><p class="form-help">导入会合并记录；相同 ID 的记录以备份为准。支持旧版 JSON、新版加密 JSON 和本网站账单 CSV。CSV 只恢复账单，每次导入会新增，请勿重复导入。明文备份请妥善保管。</p><div class="backup-actions"><button class="soft" id="audit-data">核对当前数据</button><button class="soft" id="export-audit">导出数据核对报告</button></div><pre id="migration-report"></pre></dialog>
 <dialog id="confirm-dialog"><h2 id="confirm-title">确认删除？</h2><p id="confirm-text"></p><div class="confirm-buttons"><button class="soft" id="confirm-cancel">取消</button><button class="primary" id="confirm-ok">确认</button></div></dialog><div id="toast" role="status" aria-live="polite"></div><dialog id="backup-password-dialog"><form id="backup-password-form"><h2>解密导入的备份</h2><label>这份备份原来的保险箱口令<input id="backup-password" type="password" autocomplete="off" required></label><p class="form-help">导入后会用当前设备的保险箱口令重新加密。</p><div class="confirm-buttons"><button type="button" class="soft" id="backup-password-cancel">取消</button><button class="primary">解密</button></div></form></dialog><dialog id="change-password-dialog"><form id="change-password-form"><h2>更换本地保险箱口令</h2><label>新口令<input type="password" id="new-vault-password" minlength="1" maxlength="256" required></label><label>再次输入<input type="password" id="new-vault-repeat" maxlength="256" required></label><p class="form-help">旧加密备份仍需旧口令。修改后请重新导出加密备份。</p><div class="confirm-buttons"><button class="soft" type="button" data-close="change-password-dialog">取消</button><button class="primary">保存新口令</button></div></form></dialog></div><noscript>本网站需要启用 JavaScript。不会向任何服务器上传你的账本。</noscript><script>(function(root) {
 'use strict';
 const categories = ['餐饮', '交通', '购物', '居家', '娱乐', '医疗', '学习', '其他'];
@@ -471,7 +472,15 @@ const RememberedUnlock = (() => {
     const db = await openDatabase();
     try {
       return await new Promise((resolve, reject) => {
-        const transaction = db.transaction('unlocks', mode);
+        let transaction;
+        try {
+          transaction = mode === 'readwrite'
+            ? db.transaction('unlocks', mode, {durability: 'strict'})
+            : db.transaction('unlocks', mode);
+        } catch (error) {
+          if (!(error instanceof TypeError)) throw error;
+          transaction = db.transaction('unlocks', mode);
+        }
         const timeout = setTimeout(() => {
           reject(Error('浏览器存储没有响应'));
           try { transaction.abort(); } catch {}
@@ -499,7 +508,9 @@ const RememberedUnlock = (() => {
     const issuedAt = Date.now();
     const expiresAt = issuedAt + lifetime;
     await access('readwrite', slot, (store, id) => store.put({ key, salt, issuedAt, expiresAt }, id));
-    return expiresAt;
+    const record = await read(salt);
+    if (!record || record.key?.algorithm?.name !== 'AES-GCM') throw Error('浏览器无法读回免输凭据');
+    return record.expiresAt;
   }
 
   async function read(salt) {
@@ -559,7 +570,6 @@ const VaultUI = (() => {
     try {
       await RememberedUnlock.saveRecoveryCopy(raw);
     } catch {
-      status('已保存主副本 · 无法保存本地恢复副本，请导出备份');
       return false;
     }
     return true;
@@ -613,6 +623,7 @@ const VaultUI = (() => {
     queue = task;
     try {
       if (await task) status('● 已加密保存于此浏览器');
+      else status('已保存主副本 · 无法保存本地恢复副本');
     } catch (error) {
       status('保存失败 · 请立即导出备份');
       throw error;
@@ -654,12 +665,38 @@ const VaultUI = (() => {
     const accessNote = el('vault-access-note');
     let vault;
 
-    async function enter(initial, vault) {
+    const homeScreen = options.installOnHomeScreen && (
+      navigator.standalone === true || window.matchMedia?.('(display-mode: standalone)').matches
+    );
+    const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    el('vault-install-help').hidden = !options.installOnHomeScreen || !appleMobile || homeScreen;
+
+    async function checkDurability(request = false) {
+      if (!options.installOnHomeScreen || !navigator.storage?.persisted) return;
+      let granted;
+      try {
+        granted = await navigator.storage.persisted();
+        if (!granted && request && navigator.storage.persist) granted = await navigator.storage.persist();
+      } catch {
+        granted = false;
+      }
+      const detail = el('vault-durability');
+      detail.textContent = granted ? '浏览器持久存储已启用' : '浏览器未授予持久存储';
+      detail.hidden = false;
+      const tip = el('vault-durability-tip');
+      tip.textContent = granted
+        ? '当前浏览器允许持久存储。主动清除网站数据仍会清除记录。'
+        : '当前浏览器未授予持久存储。若关闭后仍回到创建页，请使用普通标签页，或从 iPhone 主屏幕网页 App 打开。';
+      tip.hidden = false;
+    }
+
+    async function enter(initial, vault, copied) {
       passwordInput.value = repeatInput.value = '';
       await launch(initial);
       el('vault-screen').hidden = true;
       el('daily-app').hidden = false;
-      status('● 已加密保存于此浏览器');
+      status(copied ? '● 已加密保存于此浏览器' : '已保存主副本 · 无法保存本地恢复副本');
       showRememberedStatus();
       started = true;
       lastActivity = Date.now();
@@ -672,6 +709,10 @@ const VaultUI = (() => {
         notice.querySelector('span').textContent = '这个保险箱里没有账单、笔记、提醒或照片。如果以前有记录，请核对当时使用的设备、浏览器和打开方式，或导入旧备份。';
         notice.hidden = false;
       }
+    }
+
+    function refreshCopy() {
+      return exclusive(async () => localStorage.getItem(keyName) === knownRaw && mirror(knownRaw));
     }
 
     el('vault-recovery-backup').onclick = () => {
@@ -731,6 +772,7 @@ const VaultUI = (() => {
       const password = passwordInput.value;
       button.disabled = true;
       errorMessage.textContent = '';
+      void checkDurability(true);
       try {
         if (!crypto.subtle) throw Error('当前浏览器不支持本地加密。请使用新版浏览器。');
         const latest = await readVault();
@@ -760,12 +802,9 @@ const VaultUI = (() => {
           });
           if (legacy) el('legacy-warning').hidden = false;
         }
+        const copied = await refreshCopy();
         await saveRememberedUnlock();
-        await enter(initial, vault);
-        await exclusive(async () => {
-          if (localStorage.getItem(keyName) === knownRaw) await mirror(knownRaw);
-        });
-        if (location.protocol === 'https:') navigator.storage?.persist?.().catch(() => {});
+        await enter(initial, vault, copied);
       } catch (error) {
         errorMessage.textContent = error.message;
       } finally {
@@ -803,10 +842,9 @@ const VaultUI = (() => {
           if (Date.now() < record.expiresAt) {
             const initial = await acceptVault(vault, opened);
             rememberedUntil = record.expiresAt;
-            await enter(initial, vault);
-            await exclusive(async () => {
-              if (localStorage.getItem(keyName) === knownRaw) await mirror(knownRaw);
-            });
+            const copied = await refreshCopy();
+            await enter(initial, vault, copied);
+            void checkDurability();
           }
         }
       } catch {
@@ -868,7 +906,9 @@ const VaultUI = (() => {
       return mirror(raw);
     });
     await saveRememberedUnlock();
-    if (mirrored) status('● 新口令已生效，请重新导出加密备份');
+    status(mirrored
+      ? '● 新口令已生效，请重新导出加密备份'
+      : '新口令已生效 · 无法更新本地恢复副本，请立即导出备份');
   }
 
   function encryptedBackup() {
@@ -1615,5 +1655,5 @@ $('change-password').onclick=()=>{$('new-vault-password').value=$('new-vault-rep
 $('change-password-form').onsubmit=async e=>{e.preventDefault();const pass=$('new-vault-password').value;if(pass!==$('new-vault-repeat').value)return toast('两次新口令不一致');try{await mutationQueue;await VaultUI.rekey(state,pass);$('new-vault-password').value=$('new-vault-repeat').value='';$('change-password-dialog').close();toast('保险箱口令已更换；旧备份仍使用旧口令')}catch(e){toast(e.message)}};
 
 }
-VaultUI.init(startApp, { rememberOnDevice: true });</script></body></html>
+VaultUI.init(startApp, { rememberOnDevice: true, installOnHomeScreen: true });</script></body></html>
 
