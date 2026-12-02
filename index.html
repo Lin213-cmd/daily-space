@@ -135,10 +135,12 @@
 
 #vault-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#e5eddb,var(--bg) 70%)}.vault-card{width:450px;max-width:100%;padding:35px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 25px 90px #244d4010}.vault-card .brand-icon{margin-bottom:24px}.vault-card h1{font-size:25px}.vault-card>p{font-size:12px;color:#85937a;line-height:1.9}.vault-card .eyebrow{margin:20px 0}.vault-card input{font-size:16px}#vault-error{color:#a25848;line-height:1.8;min-height:22px;font-size:12px;margin-top:16px}.vault-details{margin-top:20px;border-top:1px solid var(--line);padding-top:16px;font-size:10px;color:#89977d;line-height:1.9}.vault-strip{display:flex;gap:12px;align-items:center;justify-content:flex-end;padding:10px 0;color:#829374;font-size:10px;flex-wrap:wrap}.vault-strip button{font-size:11px}.vault-warning{font-size:11px;line-height:1.8;padding:12px;background:#fff1d9;color:#89622e}#migration-report{white-space:pre-wrap;font-family:monospace;font-size:11px;line-height:1.8;overflow-wrap:anywhere}.sidebar{min-height:0}dialog{max-height:90dvh;overflow:auto}input,select,textarea{max-width:100%}.filters{min-width:0}.amount{font-family:Arial,sans-serif}#vault-screen[hidden]{display:none}body{overflow-wrap:break-word}.notes-layout{min-width:0}.editor{min-width:0}@media(max-width:760px){.vault-card{padding:26px}.vault-strip{justify-content:space-between}.page-heading{gap:12px}.page-heading .primary{white-space:nowrap}.filters{width:100%}.filters input{min-width:0}.table-wrap{max-width:100%}.actions{min-width:90px}.private-label{display:none}}@media(min-width:761px) and (max-height:850px){.side-bottom .plant{display:none}.side-bottom h3{margin-top:4px}.sidebar{padding-top:22px}.nav-label{margin-top:25px!important}}
 #daily-app nav button{white-space:nowrap}#daily-app .sidebar{scrollbar-width:thin}@media(min-width:761px) and (max-width:1100px){#daily-app nav button{font-size:12px;gap:8px;padding-left:12px;padding-right:12px}}
+#vault-access-note:empty{display:none}#vault-access-note{color:var(--ink,#244d40)}#vault-new-label:not([hidden]){display:flex;align-items:center;gap:8px;margin-top:12px}#vault-new-confirm{width:auto;margin:0}#vault-recovery-backup{margin-top:12px}#vault-open-backup{font-size:inherit}
+#mobile-backup-button{display:none}@media(max-width:760px){#mobile-backup-button{display:inline-block}}
 </style></head>
-<body><div id="vault-screen"><section class="vault-card"><span class="brand-icon">日</span><div class="eyebrow">MY PERSONAL SPACE · INDEPENDENT EDITION</div><h1 id="vault-heading">我的私人空间</h1><p>口令只用于本地加密，不使用 ChatGPT 登录，不上传账本或笔记。</p><form id="vault-form"><label>保险箱口令<input type="password" id="vault-password" minlength="1" maxlength="256" autocomplete="current-password" required></label><label id="vault-repeat-label">再次输入口令<input type="password" id="vault-repeat" maxlength="256" autocomplete="new-password"></label><div id="vault-error" role="alert"></div><button class="primary full" id="vault-submit">进入空间</button></form><div class="vault-details">首次使用请设置口令，可以只输入一个字符。口令无法找回；忘记口令只能使用你仍能解密的备份恢复。输入正确口令后，同一浏览器可在 10 天内直接进入。点「锁定空间」可提前结束免输。<br>离线文件请固定保存位置；更换域名、文件路径或浏览器后，需要导入备份。<br>若已有备份，请先设置本设备口令，再进入「数据与备份」导入。</div></section></div><div id="daily-app" hidden>
+<body><div id="vault-screen"><section class="vault-card"><span class="brand-icon">日</span><div class="eyebrow">MY PERSONAL SPACE · INDEPENDENT EDITION</div><h1 id="vault-heading">我的私人空间</h1><p>口令只用于本地加密，不使用 ChatGPT 登录，不上传账本或笔记。</p><p id="vault-access-note" role="status"></p><form id="vault-form"><label>保险箱口令<input type="password" id="vault-password" minlength="1" maxlength="256" autocomplete="current-password" required></label><label id="vault-repeat-label">再次输入口令<input type="password" id="vault-repeat" maxlength="256" autocomplete="new-password"></label><label id="vault-new-label" hidden><input type="checkbox" id="vault-new-confirm"> 我确认在当前浏览器创建新的保险箱</label><div id="vault-error" role="alert"></div><button class="primary full" id="vault-submit">进入空间</button></form><button class="text-button" id="vault-recovery-backup" hidden>导出找到的加密副本</button><div class="vault-details">首次使用请设置口令，可以只输入一个字符。口令无法找回；忘记口令只能使用你仍能解密的备份恢复。如果浏览器保留了免输凭据，正确输入口令后 10 天内可直接进入。到期后重新输入一次。点「锁定空间」可以提前结束免输。<br>离线文件请固定保存位置；更换域名、文件路径或浏览器后，需要导入备份。<br>若已有备份，请先设置本设备口令，再进入「数据与备份」导入。</div></section></div><div id="daily-app" hidden>
 <aside class="sidebar"><a class="brand" href="#"><span class="brand-icon">日</span><div>日常<span>MY PERSONAL SPACE</span></div></a><div class="nav-label">我的空间</div><nav><button data-view="ledger" class="active"><span>▦</span>生活账本</button><button data-view="notes"><span>▤</span>记事本 <small id="note-count">0</small></button><button data-view="reminders"><span>◉</span>提醒事项</button><button data-view="photos"><span>▧</span>照片墙</button></nav><div class="side-bottom"><div class="plant">✳</div><h3>把日子，慢慢记下来。</h3><p>每一笔花销，每一个想法，<br>都是生活的小小切片。</p><button id="backup-button">↗ 数据与备份</button><span class="local-badge">● 数据在本浏览器中加密保存</span></div></aside>
-<main><header><span id="today-label"></span><span class="private-label">◉ 本地加密空间</span></header><div class="vault-strip"><span id="vault-status"></span><span id="vault-remember-status" hidden></span><button id="change-password">更换口令</button><button id="lock-vault">锁定空间 ↗</button></div><div class="vault-warning" id="conflict-warning" hidden>其他标签页已修改数据。请备份当前内容后刷新，再解锁继续编辑。</div><div class="vault-warning" id="legacy-warning" hidden>检测到同域名旧版明文数据，已复制到加密保险箱。旧明文副本未删除；导出并核对备份后，可在浏览器开发者工具中仅移除 daily-space-v1，勿清除整个网站数据。</div>
+<main><header><span id="today-label"></span><span class="private-label">◉ 本地加密空间</span></header><div class="vault-strip"><span id="vault-status"></span><span id="vault-remember-status" hidden></span><button id="change-password">更换口令</button><button id="mobile-backup-button">数据与备份</button><button id="lock-vault">锁定空间 ↗</button></div><div class="vault-warning" id="conflict-warning" hidden>其他标签页已修改数据。请备份当前内容后刷新，再解锁继续编辑。</div><div class="vault-warning" id="vault-data-notice" hidden><span></span> <button class="text-button" id="vault-open-backup">数据与备份</button></div><div class="vault-warning" id="legacy-warning" hidden>检测到同域名旧版明文数据，已复制到加密保险箱。旧明文副本未删除；导出并核对备份后，可在浏览器开发者工具中仅移除 daily-space-v1，勿清除整个网站数据。</div>
 <section id="ledger-view"><div class="page-heading"><div><div class="eyebrow">A LITTLE MORE MINDFUL, EVERY DAY</div><h1>生活账本<span>把花销记清，把生活过好。</span></h1></div><div class="ledger-actions"><button class="soft" id="add-expense">＋ 记支出</button><button class="primary" id="add-income">＋ 记收入</button></div></div>
 <div class="stats ledger-balance"><article class="stat"><div>累计总收入</div><strong id="all-income">¥ 0.00</strong></article><article class="stat"><div>累计总支出</div><strong id="all-expense">¥ 0.00</strong></article><article class="stat featured"><div>累计结余</div><strong id="all-net">¥ 0.00</strong><p>累计收入 − 累计支出</p></article></div><div class="stats ledger-spending"><article class="stat"><div>今日支出 <span>↗</span></div><strong id="today-total">¥ 0.00</strong><p id="today-count">今天还没有记录，开始记下第一笔吧</p></article><article class="stat"><div>本月支出 <span>▦</span></div><strong id="month-total">¥ 0.00</strong><p id="month-count">本月共 0 笔支出</p></article><article class="stat"><div>本月日均 <span>☀</span></div><strong id="average-total">¥ 0.00</strong><p>按本月已过天数计算</p></article></div>
 <div class="section-heading"><div><h2>月度收支</h2></div><div class="month-picker"><button id="previous-month" aria-label="上个月">‹</button><input id="selected-month" type="month" aria-label="选择统计月份"><button id="next-month" aria-label="下个月">›</button></div></div>
@@ -438,57 +440,83 @@ async function create(data, password, minimumLength = 12) {
 root.DailyCrypto={encrypt,decrypt,decryptWithKey,create,check};if(typeof module!=='undefined')module.exports=root.DailyCrypto;
 })(globalThis);
 
-/* Persist the browser's non-exportable key, with a fixed expiry per unlock. */
+/* Store the non-exportable unlock key and the encrypted recovery copy separately. */
 const RememberedUnlock = (() => {
   const lifetime = 10 * 24 * 60 * 60 * 1000;
   const slot = location.protocol === 'file:' ? location.pathname : 'vault';
+  const recoverySlot = 'encrypted-copy:' + slot;
 
   function openDatabase() {
     return new Promise((resolve, reject) => {
       const request = indexedDB.open('daily-space-unlock-v1', 1);
+      let abandoned = false;
+      const timeout = setTimeout(() => fail(Error('浏览器存储没有响应')), 3000);
+      function fail(error) {
+        abandoned = true;
+        clearTimeout(timeout);
+        reject(error);
+      }
       request.onupgradeneeded = () => request.result.createObjectStore('unlocks');
-      request.onerror = () => reject(request.error);
-      request.onblocked = () => reject(Error('浏览器无法打开免输凭据存储'));
-      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => fail(request.error);
+      request.onblocked = () => fail(Error('浏览器无法打开保险箱存储'));
+      request.onsuccess = () => {
+        clearTimeout(timeout);
+        if (abandoned) request.result.close();
+        else resolve(request.result);
+      };
     });
   }
 
-  async function access(mode, operation) {
+  async function access(mode, id, operation) {
     const db = await openDatabase();
     try {
       return await new Promise((resolve, reject) => {
         const transaction = db.transaction('unlocks', mode);
-        const request = operation(transaction.objectStore('unlocks'), slot);
-        transaction.oncomplete = () => resolve(request.result);
-        transaction.onabort = () => reject(transaction.error || Error('免输凭据操作未完成'));
+        const timeout = setTimeout(() => {
+          reject(Error('浏览器存储没有响应'));
+          try { transaction.abort(); } catch {}
+        }, 3000);
+        transaction.onabort = () => {
+          clearTimeout(timeout);
+          reject(transaction.error || Error('保险箱存储操作未完成'));
+        };
+        const request = operation(transaction.objectStore('unlocks'), id);
+        transaction.oncomplete = () => {
+          clearTimeout(timeout);
+          resolve(request.result);
+        };
       });
     } finally {
       db.close();
     }
   }
 
-  const forget = () => access('readwrite', (store, id) => store.delete(id));
+  const forget = () => access('readwrite', slot, (store, id) => store.delete(id));
+  const readRecoveryCopy = () => access('readonly', recoverySlot, (store, id) => store.get(id));
+  const saveRecoveryCopy = raw => access('readwrite', recoverySlot, (store, id) => store.put(raw, id));
 
   async function remember(key, salt) {
     const issuedAt = Date.now();
     const expiresAt = issuedAt + lifetime;
-    await access('readwrite', (store, id) => store.put({ key, salt, issuedAt, expiresAt }, id));
+    await access('readwrite', slot, (store, id) => store.put({ key, salt, issuedAt, expiresAt }, id));
     return expiresAt;
   }
 
   async function read(salt) {
-    const record = await access('readonly', (store, id) => store.get(id));
-    if (!record) return null;
     const now = Date.now();
-    if (record.salt !== salt || !Number.isFinite(record.issuedAt) ||
-        record.expiresAt !== record.issuedAt + lifetime || now < record.issuedAt || now >= record.expiresAt) {
-      await forget();
-      return null;
-    }
+    const record = await access('readwrite', slot, (store, id) => {
+      const request = store.get(id);
+      request.onsuccess = () => {
+        if (request.result?.expiresAt <= now) store.delete(id);
+      };
+      return request;
+    });
+    if (!record || record.salt !== salt || !Number.isFinite(record.issuedAt) ||
+        record.expiresAt !== record.issuedAt + lifetime || now < record.issuedAt || now >= record.expiresAt) return null;
     return record;
   }
 
-  return { remember, read, forget };
+  return { remember, read, forget, readRecoveryCopy, saveRecoveryCopy };
 })();
 
 const VaultUI = (() => {
@@ -527,6 +555,46 @@ const VaultUI = (() => {
     return navigator.locks ? navigator.locks.request('daily-space-encrypted-write', fn) : fn();
   }
 
+  async function mirror(raw) {
+    try {
+      await RememberedUnlock.saveRecoveryCopy(raw);
+    } catch {
+      status('已保存主副本 · 无法保存本地恢复副本，请导出备份');
+      return false;
+    }
+    return true;
+  }
+
+  async function readVault() {
+    const local = localStorage.getItem(keyName);
+    if (local !== null) return { raw: local, recovered: false };
+    let copy, copyUnavailable = false;
+    try {
+      copy = await RememberedUnlock.readRecoveryCopy();
+    } catch {
+      copyUnavailable = true;
+    }
+    // Another page might have saved the main copy while IndexedDB was opening.
+    const latest = localStorage.getItem(keyName);
+    if (latest !== null) return { raw: latest, recovered: false };
+    return { raw: copy ?? null, recovered: copy != null, copyUnavailable };
+  }
+
+  async function acceptVault(vault, opened) {
+    const initial = DailyData.validate(opened.data);
+    await exclusive(async () => {
+      const local = localStorage.getItem(keyName);
+      if (local !== vault.raw) {
+        if (!vault.recovered || local !== null) throw Error('其他标签页已修改数据，请重新解锁');
+        localStorage.setItem(keyName, vault.raw);
+      }
+      knownRaw = vault.raw;
+      key = opened.key;
+      salt = opened.salt;
+    });
+    return initial;
+  }
+
   async function persist(data) {
     const snapshot = structuredClone(data);
     pending++;
@@ -540,11 +608,11 @@ const VaultUI = (() => {
       const raw = JSON.stringify(encrypted);
       localStorage.setItem(keyName, raw);
       knownRaw = raw;
+      return mirror(raw);
     }));
     queue = task;
     try {
-      await task;
-      status('● 已加密保存于此浏览器');
+      if (await task) status('● 已加密保存于此浏览器');
     } catch (error) {
       status('保存失败 · 请立即导出备份');
       throw error;
@@ -553,7 +621,7 @@ const VaultUI = (() => {
     }
   }
 
-  async function lock() {
+  async function lock(manual) {
     if (locking) return;
     locking = true;
     try {
@@ -563,7 +631,7 @@ const VaultUI = (() => {
       locking = false;
       return;
     }
-    if (rememberedUntil) {
+    if (manual && rememberedUntil) {
       try {
         await RememberedUnlock.forget();
       } catch {
@@ -582,8 +650,11 @@ const VaultUI = (() => {
     const button = el('vault-submit');
     const errorMessage = el('vault-error');
     const minimumPasswordLength = passwordInput.minLength;
+    const newVault = el('vault-new-confirm');
+    const accessNote = el('vault-access-note');
+    let vault;
 
-    async function enter(initial) {
+    async function enter(initial, vault) {
       passwordInput.value = repeatInput.value = '';
       await launch(initial);
       el('vault-screen').hidden = true;
@@ -592,6 +663,47 @@ const VaultUI = (() => {
       showRememberedStatus();
       started = true;
       lastActivity = Date.now();
+      const notice = el('vault-data-notice');
+      if (vault.recovered) {
+        notice.querySelector('span').textContent = '已从此浏览器的加密副本恢复。请核对最近的记录。';
+        notice.hidden = false;
+      } else if (vault.raw !== null && !initial.expenses.length && !initial.incomes?.length &&
+        !initial.notes.length && !initial.reminders?.length && !initial.photos?.length) {
+        notice.querySelector('span').textContent = '这个保险箱里没有账单、笔记、提醒或照片。如果以前有记录，请核对当时使用的设备、浏览器和打开方式，或导入旧备份。';
+        notice.hidden = false;
+      }
+    }
+
+    el('vault-recovery-backup').onclick = () => {
+      if (!vault?.recovered) return;
+      const url = URL.createObjectURL(new Blob([vault.raw], {type: 'application/json'}));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = '日常加密恢复副本.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    el('vault-open-backup').onclick = () => el('backup-dialog').showModal();
+
+    function updateGate(vault) {
+      const exists = vault.raw !== null;
+      const legacy = !exists && localStorage.getItem('daily-space-v1') !== null;
+      el('vault-repeat-label').hidden = exists;
+      el('vault-new-label').hidden = exists || legacy;
+      repeatInput.required = !exists;
+      newVault.required = !exists && !legacy;
+      passwordInput.autocomplete = exists ? 'current-password' : 'new-password';
+      el('vault-heading').textContent = exists ? '解锁我的个人空间' : '创建私人数据保险箱';
+      button.textContent = exists ? '解锁空间' : '设置口令并进入';
+      if (exists) passwordInput.removeAttribute('minlength');
+      else passwordInput.minLength = minimumPasswordLength;
+      accessNote.textContent = vault.recovered
+        ? '找到此浏览器的加密副本，请用原口令恢复。'
+        : exists ? ''
+        : legacy ? '找到同一浏览器里的旧版记录，设置口令后会迁入保险箱。'
+        : '当前浏览器没有找到保险箱。如果以前记过，请先回到当时的设备和打开方式核对。已有备份时，可在创建后打开「数据与备份」导入。';
+      if (vault.copyUnavailable && !exists) accessNote.textContent += ' 浏览器的恢复存储暂时不可用。';
+      el('vault-recovery-backup').hidden = !vault.recovered;
     }
 
     function checkLock() {
@@ -603,16 +715,10 @@ const VaultUI = (() => {
       }
     }
 
+    button.disabled = true;
     try {
-      knownRaw = localStorage.getItem(keyName);
-      const exists = knownRaw !== null;
-      el('vault-repeat-label').hidden = exists;
-      el('vault-heading').textContent = exists ? '解锁我的个人空间' : '创建私人数据保险箱';
-      button.textContent = exists ? '解锁空间' : '设置口令并进入';
-      const probe = 'daily-storage-test-' + Date.now();
-      localStorage.setItem(probe, '1');
-      localStorage.removeItem(probe);
-      if (exists) passwordInput.removeAttribute('minlength');
+      vault = await readVault();
+      updateGate(vault);
     } catch {
       errorMessage.textContent = '此浏览器禁止本地存储。请允许网站存储或使用其他浏览器。';
       button.disabled = true;
@@ -627,20 +733,25 @@ const VaultUI = (() => {
       errorMessage.textContent = '';
       try {
         if (!crypto.subtle) throw Error('当前浏览器不支持本地加密。请使用新版浏览器。');
-        knownRaw = localStorage.getItem(keyName);
+        const latest = await readVault();
+        if ((latest.raw === null) !== (vault.raw === null)) {
+          vault = latest;
+          updateGate(vault);
+          throw Error('此浏览器中的保险箱状态已变化，请核对后重新提交。');
+        }
+        vault = latest;
         let initial;
-        if (knownRaw) {
-          const opened = await DailyCrypto.decrypt(JSON.parse(knownRaw), password);
-          initial = DailyData.validate(opened.data);
-          key = opened.key;
-          salt = opened.salt;
+        if (vault.raw !== null) {
+          const opened = await DailyCrypto.decrypt(JSON.parse(vault.raw), password);
+          initial = await acceptVault(vault, opened);
         } else {
           if (password !== repeatInput.value) throw Error('两次口令不一致');
           const legacy = localStorage.getItem('daily-space-v1');
+          if (!legacy && !newVault.checked) throw Error('请先确认在当前浏览器新建保险箱');
           initial = legacy ? DailyData.validate(JSON.parse(legacy)) : {version: 1, expenses: [], notes: []};
           const created = await DailyCrypto.create(initial, password, minimumPasswordLength);
           await exclusive(async () => {
-            if (localStorage.getItem(keyName) !== null) throw Error('另一个标签页刚创建了保险箱，请刷新后解锁');
+            if ((await readVault()).raw !== null) throw Error('已找到保险箱，请刷新后解锁');
             const raw = JSON.stringify(created.envelope);
             localStorage.setItem(keyName, raw);
             knownRaw = raw;
@@ -650,7 +761,11 @@ const VaultUI = (() => {
           if (legacy) el('legacy-warning').hidden = false;
         }
         await saveRememberedUnlock();
-        await enter(initial);
+        await enter(initial, vault);
+        await exclusive(async () => {
+          if (localStorage.getItem(keyName) === knownRaw) await mirror(knownRaw);
+        });
+        if (location.protocol === 'https:') navigator.storage?.persist?.().catch(() => {});
       } catch (error) {
         errorMessage.textContent = error.message;
       } finally {
@@ -658,7 +773,7 @@ const VaultUI = (() => {
       }
     };
 
-    el('lock-vault').onclick = lock;
+    el('lock-vault').onclick = () => lock(true);
     for (const event of ['pointerdown', 'keydown', 'input']) {
       document.addEventListener(event, () => { lastActivity = Date.now(); }, {passive: true});
     }
@@ -672,35 +787,35 @@ const VaultUI = (() => {
       }
     });
     window.addEventListener('storage', event => {
-      if (key && event.key === keyName && event.newValue !== knownRaw) {
+      if (key && (event.key === keyName || event.key === null) && event.newValue !== knownRaw) {
         status('其他标签页已修改数据 · 请刷新解锁');
         el('conflict-warning').hidden = false;
       }
     });
 
-    if (rememberOnDevice && knownRaw && crypto.subtle) {
-      button.disabled = true;
+    if (rememberOnDevice && vault.raw !== null && crypto.subtle) {
       errorMessage.textContent = '正在检查本机免输凭据…';
       try {
-        const envelope = JSON.parse(knownRaw);
+        const envelope = JSON.parse(vault.raw);
         const record = await RememberedUnlock.read(envelope.salt);
         if (record) {
           const opened = await DailyCrypto.decryptWithKey(envelope, record.key);
-          if (Date.now() < record.expiresAt && localStorage.getItem(keyName) === knownRaw) {
-            const initial = DailyData.validate(opened.data);
-            key = opened.key;
-            salt = opened.salt;
+          if (Date.now() < record.expiresAt) {
+            const initial = await acceptVault(vault, opened);
             rememberedUntil = record.expiresAt;
-            await enter(initial);
+            await enter(initial, vault);
+            await exclusive(async () => {
+              if (localStorage.getItem(keyName) === knownRaw) await mirror(knownRaw);
+            });
           }
         }
       } catch {
         // If browser storage or the remembered key is unavailable, use the password form.
       } finally {
         errorMessage.textContent = '';
-        button.disabled = false;
       }
     }
+    button.disabled = false;
   }
 
   async function readBackup(file) {
@@ -743,16 +858,17 @@ const VaultUI = (() => {
   async function rekey(data, password) {
     await queue;
     const created = await DailyCrypto.create(DailyData.validate(data), password, el('new-vault-password').minLength);
-    await exclusive(async () => {
+    const mirrored = await exclusive(async () => {
       if (localStorage.getItem(keyName) !== knownRaw) throw Error('其他标签页已修改数据，请先刷新');
       const raw = JSON.stringify(created.envelope);
       localStorage.setItem(keyName, raw);
       knownRaw = raw;
       key = created.key;
       salt = created.salt;
+      return mirror(raw);
     });
     await saveRememberedUnlock();
-    status('● 新口令已生效，请重新导出加密备份');
+    if (mirrored) status('● 新口令已生效，请重新导出加密备份');
   }
 
   function encryptedBackup() {
@@ -1440,11 +1556,11 @@ $('edit-profile').onclick=async()=>{for(const k of ['name','bio','experience','w
 function answer(q){const s=space(),p=s.profile,found=[];if(/你是谁|介绍|名字|称呼|关于/.test(q)){if(p.name||p.bio)found.push('【个人介绍】\n'+[p.name,p.bio].filter(Boolean).join('\n'))}if(/经历|工作|学习|教育|创业|背景/.test(q)&&p.experience)found.push('【个人经历】\n'+p.experience);if(/作品|成果|做过/.test(q)&&p.works)found.push('【作品与成果】\n'+p.works);if(/项目|作品|创业|想法/.test(q))for(const x of s.projects)found.push(`【项目资料：${x.title}】\n状态：${x.status}\n${x.description}${x.url?'\n'+x.url:''}`);if(!found.length){const terms=q.toLowerCase().match(/[a-z0-9]{2,}|[\u4e00-\u9fff]{2}/g)||[];for(const [name,text] of [['个人介绍',[p.name,p.bio].join('\n')],['个人经历',p.experience],['作品与成果',p.works],...s.projects.map(x=>['项目：'+x.title,x.title+'\n'+x.description])])if(text.trim()&&terms.some(t=>text.toLowerCase().includes(t)))found.push(`【${name}】\n${text}`)}return found.length?'在已填写资料中找到以下内容（原文摘录）：\n\n'+[...new Set(found)].join('\n\n'):'当前资料中没有找到相关信息。请先添加个人经历、作品或项目，或换一个更具体的关键词。我不会编造未填写的个人信息。'}
 function chat(q){const log=$('chat-log');for(const [cls,text] of [['user',q],['bot',answer(q)]]){const el=document.createElement('div');el.className='chat-message '+cls;el.textContent=text;log.append(el)}log.scrollTop=log.scrollHeight;$('chat-input').value=''}
 $('chat-form').onsubmit=async e=>{e.preventDefault();const q=$('chat-input').value.trim();if(q)chat(q)};document.querySelectorAll('[data-question]').forEach(b=>b.onclick=async()=>chat(b.dataset.question));
-main.prepend(document.querySelector('header'));document.querySelector('header').after(document.querySelector('.vault-strip'));document.querySelector('.vault-strip').after(document.getElementById('conflict-warning'),document.getElementById('legacy-warning'));
+main.prepend(document.querySelector('header'));document.querySelector('header').after(document.querySelector('.vault-strip'));document.querySelector('.vault-strip').after(document.getElementById('conflict-warning'),document.getElementById('legacy-warning'),document.getElementById('vault-data-notice'));
 document.querySelector('.brand').onclick=e=>{e.preventDefault();showView('home');renderSpace()};
 renderSpace();showView('home');
 
-$('backup-button').onclick=()=>$('backup-dialog').showModal();
+$('backup-button').onclick=$('mobile-backup-button').onclick=()=>$('backup-dialog').showModal();
 $('export-json').onclick=()=>confirmDo('导出明文完整备份？','JSON 包含全部收支、笔记、提醒、照片及个人资料，请只存放在你信任的位置。加密备份更适合长期保存。',()=>download(JSON.stringify(state,null,2),'application/json',`日常完整备份-${localDate()}.json`));
 $('export-csv').onclick=()=>confirmDo('导出明文账单？','CSV 只包含账单，不包含笔记、提醒、照片及个人资料；不能替代完整 JSON 备份。',()=>download(DailyData.csv(state),'text/csv;charset=utf-8',`日常账单-${localDate()}.csv`));
 $('export-encrypted').onclick=async()=>{try{await mutationQueue;await VaultUI.flush();download(VaultUI.encryptedBackup(),'application/json',`日常加密备份-${localDate()}.json`)}catch(e){toast('加密备份失败，请导出当前明文 JSON：'+e.message)}};
